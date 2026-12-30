@@ -1,0 +1,28 @@
+name: Agentes do monitor
+on:
+  schedule: [{cron: '0 9 * * *'}]
+  workflow_dispatch:
+  push:
+    paths-ignore: ['dados/**']
+permissions: {contents: write, pages: write, id-token: write}
+jobs:
+  painel:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python coletor.py
+        continue-on-error: true
+      - run: |
+          git config user.name robo && git config user.email robo@users.noreply.github.com
+          mkdir -p dados && git add dados && git diff --cached --quiet || (git commit -m "historico" && git push)
+      - id: ag
+        run: python coordenador.py
+        continue-on-error: true
+        env: {INMET_TOKEN: '${{ secrets.INMET_TOKEN }}'}
+      - run: mkdir -p site/dados && cp -r dados/. site/dados/
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - uses: actions/deploy-pages@v4
+      - if: steps.ag.outcome == 'failure'
+        run: exit 1

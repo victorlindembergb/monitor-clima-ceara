@@ -1,0 +1,11 @@
+1. Crie um repositório público no github.com e envie todos os arquivos (inclusive .github/workflows/diario.yml).
+2. Settings > Pages > Source: "GitHub Actions".
+3. Actions > Agentes do monitor > Run workflow. Depois roda sozinho todo dia (6h).
+4. Opcional: Settings > Secrets > Actions > INMET_TOKEN.
+Se o supervisor achar um problema, a execução fica vermelha e o GitHub costuma avisar por e-mail.
+O GitHub pode pausar o agendamento após 60 dias sem atividade no repositório: basta reativar em Actions.
+Uso gratuito apenas para fins não comerciais (Open-Meteo).
+
+PRÉ-SALVAMENTO
+O coletor.py guarda em dados/ as médias mensais de 1991 a 2024, até 8 municípios por execução
+(cerca de 23 dias para os 184). Para acelerar, rode "Run workflow" no máximo uma vez a mais por dia.
